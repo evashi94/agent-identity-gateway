@@ -40,5 +40,36 @@ By introducing a centralized authorization gateway, system can:
 - provide a unified audit surface for agent actions
 
 
+## Project layout
+
+Standard Go project structure:
+
+```
+.
+├── cmd/
+│   └── gateway/          # Application entrypoint
+│       └── main.go
+├── internal/             # Private application code (not importable elsewhere)
+│   └── server/           # HTTP server and handlers
+├── pkg/                  # Library code for external use (optional)
+├── policies/             # OPA Rego policies (demo; prod would be separate repo)
+├── configs/              # Configuration file templates
+├── scripts/              # Build and utility scripts
+├── build/                # Packaging and CI
+└── docs/                 # Design and documentation
+```
+
+## Run (MVP hello world)
+
+```bash
+go build -o bin/gateway ./cmd/gateway
+./bin/gateway
+# Or: go run ./cmd/gateway
+```
+
+Then open [http://localhost:8080](http://localhost:8080) for a hello message and [http://localhost:8080/health](http://localhost:8080/health) for a health check. Set `PORT` to use another port.
+
+OPA policies live in **`policies/`** (for demonstration; in production they would be in a separate repo). See `policies/README.md` for the expected input shape and how to test with the OPA CLI (`opa test ./policies/ -v`).
+
 ## Status
-This project is an evolving reference design focused on system architecture, security boundaries, governance primitives for AI agent execution. It is not intended as a prouction-ready implementation, but as a platform blueprint for secure agent deployment.
+This project is an evolving reference design focused on system architecture, security boundaries, governance primitives for AI agent execution. It is not intended as a production-ready implementation, but as a platform blueprint for secure agent deployment.
